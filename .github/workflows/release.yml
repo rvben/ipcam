@@ -53,8 +53,7 @@ jobs:
   build:
     name: Build ${{ matrix.target }}
     needs: metadata
-    # Guard: self-hosted runners only execute on trusted events (tag push).
-    # Fork PRs must never dispatch jobs to self-hosted.
+    # Guard: release builds run on tag pushes, not on pull requests.
     if: github.event_name != 'pull_request'
     runs-on: ${{ matrix.os }}
     strategy:
@@ -71,11 +70,11 @@ jobs:
             use_cross: true
 
           - target: x86_64-apple-darwin
-            os: [self-hosted, macOS, ARM64]
+            os: macos-latest
             artifact: ipcam-macos-x86_64
 
           - target: aarch64-apple-darwin
-            os: [self-hosted, macOS, ARM64]
+            os: macos-latest
             artifact: ipcam-macos-aarch64
 
     steps:
