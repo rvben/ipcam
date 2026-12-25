@@ -328,7 +328,7 @@ mod tests {
         CameraConfig {
             name: "front-door".to_string(),
             camera_type: CameraType::Reolink,
-            host: "192.168.1.215".to_string(),
+            host: "192.0.2.215".to_string(),
             rtsp_port: 554,
             username: Some("admin".to_string()),
             password: Some("secret".to_string()),
@@ -346,7 +346,7 @@ mod tests {
         let cam = ReolinkCamera::new(&make_reolink_config()).unwrap();
         assert_eq!(
             cam.rtsp_url(StreamQuality::Main),
-            "rtsp://admin:secret@192.168.1.215:554/h264Preview_01_main"
+            "rtsp://admin:secret@192.0.2.215:554/h264Preview_01_main"
         );
     }
 
@@ -355,7 +355,7 @@ mod tests {
         let cam = ReolinkCamera::new(&make_reolink_config()).unwrap();
         assert_eq!(
             cam.rtsp_url(StreamQuality::Sub),
-            "rtsp://admin:secret@192.168.1.215:554/h264Preview_01_sub"
+            "rtsp://admin:secret@192.0.2.215:554/h264Preview_01_sub"
         );
     }
 
@@ -366,7 +366,7 @@ mod tests {
         let cam = ReolinkCamera::new(&config).unwrap();
         assert_eq!(
             cam.rtsp_url(StreamQuality::Main),
-            "rtsp://admin:secret@192.168.1.215:8554/h264Preview_01_main"
+            "rtsp://admin:secret@192.0.2.215:8554/h264Preview_01_main"
         );
     }
 
@@ -377,7 +377,7 @@ mod tests {
         let cam = ReolinkCamera::new(&config).unwrap();
         assert_eq!(
             cam.rtsp_url(StreamQuality::Main),
-            "rtsp://admin:secret@192.168.1.215:554/h264Preview_01_main"
+            "rtsp://admin:secret@192.0.2.215:554/h264Preview_01_main"
         );
     }
 
@@ -386,7 +386,7 @@ mod tests {
         let cam = ReolinkCamera::new(&make_reolink_config()).unwrap();
         assert_eq!(
             cam.api_url("GetDevInfo"),
-            "https://192.168.1.215/api.cgi?cmd=GetDevInfo&user=admin&password=secret"
+            "https://192.0.2.215/api.cgi?cmd=GetDevInfo&user=admin&password=secret"
         );
     }
 

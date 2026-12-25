@@ -590,12 +590,12 @@ pub async fn discover_cameras(
 /// Common ONVIF ports to probe when scanning a subnet.
 const ONVIF_PORTS: &[u16] = &[2020, 8000, 80, 8080];
 
-/// Parse a CIDR notation string (e.g. "10.10.20.0/24") into a list of host IPs.
+/// Parse a CIDR notation string (e.g. "198.51.100.0/24") into a list of host IPs.
 /// Excludes the network and broadcast addresses.
 fn parse_cidr(cidr: &str) -> Result<Vec<Ipv4Addr>> {
     let parts: Vec<&str> = cidr.split('/').collect();
     if parts.len() != 2 {
-        bail!("invalid CIDR notation: expected format like 10.10.20.0/24");
+        bail!("invalid CIDR notation: expected format like 198.51.100.0/24");
     }
 
     let base_ip: Ipv4Addr = parts[0].parse().context("invalid IP address in CIDR")?;
@@ -775,7 +775,7 @@ mod tests {
     #[test]
     fn extract_scopes_no_scopes_element() {
         let xml = r#"<Envelope><Body><ProbeMatches><ProbeMatch>
-        <XAddrs>http://192.168.1.1/onvif/device_service</XAddrs>
+        <XAddrs>http://192.0.2.1/onvif/device_service</XAddrs>
         </ProbeMatch></ProbeMatches></Body></Envelope>"#;
         let (mfr, model) = extract_scopes_info(xml);
         assert!(mfr.is_none());
@@ -834,36 +834,36 @@ mod tests {
 
     #[test]
     fn parse_cidr_24() {
-        let ips = parse_cidr("10.10.20.0/24").unwrap();
+        let ips = parse_cidr("198.51.100.0/24").unwrap();
         assert_eq!(ips.len(), 254);
-        assert_eq!(ips[0], Ipv4Addr::new(10, 10, 20, 1));
-        assert_eq!(ips[253], Ipv4Addr::new(10, 10, 20, 254));
+        assert_eq!(ips[0], Ipv4Addr::new(198, 51, 100, 1));
+        assert_eq!(ips[253], Ipv4Addr::new(198, 51, 100, 254));
     }
 
     #[test]
     fn parse_cidr_28() {
-        let ips = parse_cidr("192.168.1.0/28").unwrap();
+        let ips = parse_cidr("192.0.2.0/28").unwrap();
         assert_eq!(ips.len(), 14);
-        assert_eq!(ips[0], Ipv4Addr::new(192, 168, 1, 1));
-        assert_eq!(ips[13], Ipv4Addr::new(192, 168, 1, 14));
+        assert_eq!(ips[0], Ipv4Addr::new(192, 0, 2, 1));
+        assert_eq!(ips[13], Ipv4Addr::new(192, 0, 2, 14));
     }
 
     #[test]
     fn parse_cidr_32() {
-        let ips = parse_cidr("10.10.20.5/32").unwrap();
+        let ips = parse_cidr("198.51.100.5/32").unwrap();
         assert_eq!(ips.len(), 1);
-        assert_eq!(ips[0], Ipv4Addr::new(10, 10, 20, 5));
+        assert_eq!(ips[0], Ipv4Addr::new(198, 51, 100, 5));
     }
 
     #[test]
     fn parse_cidr_rejects_too_broad() {
-        assert!(parse_cidr("10.0.0.0/8").is_err());
+        assert!(parse_cidr("203.0.113.0/8").is_err());
     }
 
     #[test]
     fn parse_cidr_rejects_invalid() {
         assert!(parse_cidr("not-a-cidr").is_err());
-        assert!(parse_cidr("10.10.20.0/33").is_err());
-        assert!(parse_cidr("10.10.20.0").is_err());
+        assert!(parse_cidr("198.51.100.0/33").is_err());
+        assert!(parse_cidr("198.51.100.0").is_err());
     }
 }

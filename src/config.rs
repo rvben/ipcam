@@ -243,13 +243,13 @@ mod tests {
     fn sample_config_toml() -> &'static str {
         r#"
 [go2rtc]
-host = "192.168.1.180"
+host = "192.0.2.180"
 port = 8554
 
 [[cameras]]
 name = "front-door"
 type = "reolink"
-host = "192.168.1.215"
+host = "192.0.2.215"
 rtsp_port = 554
 username = "admin"
 password = "secret"
@@ -258,7 +258,7 @@ onvif_port = 8000
 [[cameras]]
 name = "kids-room"
 type = "tapo"
-host = "192.168.1.97"
+host = "192.0.2.97"
 username = "user"
 password = "pass"
 go2rtc_stream = "kids_room"
@@ -269,7 +269,7 @@ go2rtc_stream = "kids_room"
         CameraConfig {
             name: "test-cam".to_string(),
             camera_type,
-            host: "10.0.0.1".to_string(),
+            host: "203.0.113.1".to_string(),
             rtsp_port: 554,
             username: None,
             password: None,
@@ -297,7 +297,7 @@ go2rtc_stream = "kids_room"
         let cam = &config.cameras[0];
         assert_eq!(cam.name, "front-door");
         assert_eq!(cam.camera_type, CameraType::Reolink);
-        assert_eq!(cam.host, "192.168.1.215");
+        assert_eq!(cam.host, "192.0.2.215");
         assert_eq!(cam.rtsp_port, 554);
         assert_eq!(cam.username.as_deref(), Some("admin"));
         assert_eq!(cam.password.as_deref(), Some("secret"));
@@ -325,7 +325,7 @@ go2rtc_stream = "kids_room"
 [[cameras]]
 name = "test"
 type = "tapo"
-host = "10.0.0.1"
+host = "203.0.113.1"
 "#;
         let config: Config = toml::from_str(toml_str).unwrap();
         assert_eq!(config.cameras[0].camera_type, CameraType::Tapo);
@@ -345,7 +345,7 @@ host = "10.0.0.1"
         let config: Config = toml::from_str(
             r#"
 [go2rtc]
-host = "10.0.0.1"
+host = "203.0.113.1"
 "#,
         )
         .unwrap();
@@ -414,7 +414,7 @@ host = "10.0.0.1"
         let config: Config = toml::from_str(sample_config_toml()).unwrap();
         let found = config.find_camera("kids-room");
         assert!(found.is_some());
-        assert_eq!(found.unwrap().host, "192.168.1.97");
+        assert_eq!(found.unwrap().host, "192.0.2.97");
     }
 
     #[test]
@@ -427,7 +427,7 @@ host = "10.0.0.1"
     fn require_camera_found() {
         let config: Config = toml::from_str(sample_config_toml()).unwrap();
         let cam = config.require_camera("front-door").unwrap();
-        assert_eq!(cam.host, "192.168.1.215");
+        assert_eq!(cam.host, "192.0.2.215");
     }
 
     #[test]
@@ -453,22 +453,25 @@ host = "10.0.0.1"
     #[test]
     fn go2rtc_rtsp_url() {
         let go2rtc = Go2rtcConfig {
-            host: "192.168.1.180".to_string(),
+            host: "192.0.2.180".to_string(),
             port: 8554,
         };
         assert_eq!(
             go2rtc.rtsp_url("kids_room"),
-            "rtsp://192.168.1.180:8554/kids_room"
+            "rtsp://192.0.2.180:8554/kids_room"
         );
     }
 
     #[test]
     fn go2rtc_rtsp_url_custom_port() {
         let go2rtc = Go2rtcConfig {
-            host: "10.0.0.5".to_string(),
+            host: "203.0.113.5".to_string(),
             port: 9000,
         };
-        assert_eq!(go2rtc.rtsp_url("stream1"), "rtsp://10.0.0.5:9000/stream1");
+        assert_eq!(
+            go2rtc.rtsp_url("stream1"),
+            "rtsp://203.0.113.5:9000/stream1"
+        );
     }
 
     // --- config_path ---
@@ -536,7 +539,7 @@ host = "10.0.0.1"
 [[cameras]]
 name = "garage"
 type = "onvif"
-host = "192.168.1.50"
+host = "192.0.2.50"
 "#;
         let config: Config = toml::from_str(toml_str).unwrap();
         assert_eq!(config.cameras[0].camera_type, CameraType::Onvif);
@@ -548,7 +551,7 @@ host = "192.168.1.50"
 [[cameras]]
 name = "garage"
 type = "onvif"
-host = "192.168.1.50"
+host = "192.0.2.50"
 main_stream = "Streaming/Channels/101"
 sub_stream = "Streaming/Channels/102"
 "#;
@@ -564,7 +567,7 @@ sub_stream = "Streaming/Channels/102"
 [[cameras]]
 name = "garage"
 type = "onvif"
-host = "192.168.1.50"
+host = "192.0.2.50"
 "#;
         let config: Config = toml::from_str(toml_str).unwrap();
         let cam = &config.cameras[0];

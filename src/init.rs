@@ -10,8 +10,8 @@ use crate::discovery::{DiscoveredCamera, discover_cameras};
 
 /// Generate a sensible default camera name from model string and IP address.
 ///
-/// "Reolink Video Doorbell WiFi" at 192.168.1.215 → "doorbell-215"
-/// Unknown at 192.168.1.97 → "camera-97"
+/// "Reolink Video Doorbell WiFi" at 192.0.2.215 → "doorbell-215"
+/// Unknown at 192.0.2.97 → "camera-97"
 pub(crate) fn default_camera_name(model: Option<&str>, address: &str) -> String {
     let last_octet = address
         .rsplit('.')
@@ -256,7 +256,7 @@ pub async fn run_init_at(auto: bool, custom_path: Option<&std::path::Path>) -> R
         if !overwrite {
             println!();
             println!("To add new cameras: ipcam discover");
-            println!("To add cameras on a VLAN: ipcam discover --subnet 10.10.20.0/24");
+            println!("To add cameras on a VLAN: ipcam discover --subnet 198.51.100.0/24");
             return Ok(());
         }
     }
@@ -269,7 +269,7 @@ pub async fn run_init_at(auto: bool, custom_path: Option<&std::path::Path>) -> R
     if discovered.is_empty() {
         println!("No cameras found on the network.");
         println!("You can add cameras manually: ipcam add --host <IP> --type <tapo|reolink>");
-        println!("Or scan a specific subnet: ipcam discover --subnet 10.10.20.0/24");
+        println!("Or scan a specific subnet: ipcam discover --subnet 198.51.100.0/24");
     } else {
         println!("Found {} camera(s) on the network.", discovered.len());
     }

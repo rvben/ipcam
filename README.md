@@ -77,20 +77,20 @@ Run `ipcam config` to print the exact path on your system.
 
 ```toml
 [go2rtc]
-host = "192.168.1.10"
+host = "192.0.2.10"
 port = 8554  # default
 
 [[cameras]]
 name = "front-door"
 type = "reolink"
-host = "192.168.1.101"
+host = "192.0.2.101"
 username = "admin"
 password = "your-password"
 
 [[cameras]]
 name = "backyard"
 type = "tapo"
-host = "192.168.1.102"
+host = "192.0.2.102"
 username = "admin"
 password = "your-password"
 # Optional: override RTSP port (default: 554)

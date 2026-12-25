@@ -221,7 +221,7 @@ enum Command {
         #[arg(long)]
         no_add: bool,
 
-        /// Scan specific subnet(s) via TCP probes (e.g. 10.10.20.0/24). Can be repeated.
+        /// Scan specific subnet(s) via TCP probes (e.g. 198.51.100.0/24). Can be repeated.
         #[arg(long)]
         subnet: Vec<String>,
     },
@@ -2741,7 +2741,7 @@ fn cmd_config_path(json: bool) -> Result<()> {
             println!("[[cameras]]");
             println!("name = \"front-door\"");
             println!("type = \"reolink\"");
-            println!("host = \"192.168.1.100\"");
+            println!("host = \"192.0.2.100\"");
             println!("username = \"admin\"");
             println!("password = \"your-password\"");
             println!("EOF");
@@ -3552,14 +3552,14 @@ mod tests {
 
     #[test]
     fn redact_url_with_credentials() {
-        let url = "rtsp://admin:secret@192.168.1.100:554/stream";
-        assert_eq!(redact_url(url), "rtsp://****:****@192.168.1.100:554/stream");
+        let url = "rtsp://admin:secret@192.0.2.100:554/stream";
+        assert_eq!(redact_url(url), "rtsp://****:****@192.0.2.100:554/stream");
     }
 
     #[test]
     fn redact_url_without_credentials() {
-        let url = "rtsp://192.168.1.100:554/stream";
-        assert_eq!(redact_url(url), "rtsp://192.168.1.100:554/stream");
+        let url = "rtsp://192.0.2.100:554/stream";
+        assert_eq!(redact_url(url), "rtsp://192.0.2.100:554/stream");
     }
 
     #[test]

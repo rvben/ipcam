@@ -226,7 +226,7 @@ mod tests {
         CameraConfig {
             name: "kids-room".to_string(),
             camera_type: CameraType::Tapo,
-            host: "192.168.1.97".to_string(),
+            host: "192.0.2.97".to_string(),
             rtsp_port: 554,
             username: Some("user".to_string()),
             password: Some("pass".to_string()),
@@ -241,7 +241,7 @@ mod tests {
 
     fn make_go2rtc() -> Go2rtcConfig {
         Go2rtcConfig {
-            host: "192.168.1.180".to_string(),
+            host: "192.0.2.180".to_string(),
             port: 8554,
         }
     }
@@ -252,7 +252,7 @@ mod tests {
         let cam = TapoCamera::new(&config, None).unwrap();
         assert_eq!(
             cam.effective_rtsp_url(StreamQuality::Main),
-            "rtsp://user:pass@192.168.1.97:554/stream1"
+            "rtsp://user:pass@192.0.2.97:554/stream1"
         );
     }
 
@@ -262,7 +262,7 @@ mod tests {
         let cam = TapoCamera::new(&config, None).unwrap();
         assert_eq!(
             cam.effective_rtsp_url(StreamQuality::Sub),
-            "rtsp://user:pass@192.168.1.97:554/stream2"
+            "rtsp://user:pass@192.0.2.97:554/stream2"
         );
     }
 
@@ -274,7 +274,7 @@ mod tests {
         let cam = TapoCamera::new(&config, Some(&go2rtc)).unwrap();
         assert_eq!(
             cam.effective_rtsp_url(StreamQuality::Main),
-            "rtsp://192.168.1.180:8554/kids_room"
+            "rtsp://192.0.2.180:8554/kids_room"
         );
     }
 
@@ -286,7 +286,7 @@ mod tests {
         let cam = TapoCamera::new(&config, Some(&go2rtc)).unwrap();
         assert_eq!(
             cam.effective_rtsp_url(StreamQuality::Sub),
-            "rtsp://192.168.1.180:8554/kids_room_sub"
+            "rtsp://192.0.2.180:8554/kids_room_sub"
         );
     }
 
@@ -298,7 +298,7 @@ mod tests {
         let cam = TapoCamera::new(&config, Some(&go2rtc)).unwrap();
         assert_eq!(
             cam.effective_rtsp_url(StreamQuality::Main),
-            "rtsp://user:pass@192.168.1.97:554/stream1"
+            "rtsp://user:pass@192.0.2.97:554/stream1"
         );
     }
 
@@ -306,7 +306,7 @@ mod tests {
     fn ptz_url_uses_onvif_port() {
         let config = make_tapo_config();
         let cam = TapoCamera::new(&config, None).unwrap();
-        assert_eq!(cam.ptz_url(), "http://192.168.1.97:2020/onvif/ptz_service");
+        assert_eq!(cam.ptz_url(), "http://192.0.2.97:2020/onvif/ptz_service");
     }
 
     #[test]
@@ -314,7 +314,7 @@ mod tests {
         let mut config = make_tapo_config();
         config.onvif_port = Some(3000);
         let cam = TapoCamera::new(&config, None).unwrap();
-        assert_eq!(cam.ptz_url(), "http://192.168.1.97:3000/onvif/ptz_service");
+        assert_eq!(cam.ptz_url(), "http://192.0.2.97:3000/onvif/ptz_service");
     }
 
     #[test]
@@ -325,7 +325,7 @@ mod tests {
         let cam = TapoCamera::new(&config, None).unwrap();
         assert_eq!(
             cam.effective_rtsp_url(StreamQuality::Main),
-            "rtsp://:@192.168.1.97:554/stream1"
+            "rtsp://:@192.0.2.97:554/stream1"
         );
     }
 }

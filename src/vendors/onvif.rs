@@ -264,7 +264,7 @@ mod tests {
         CameraConfig {
             name: "garage".to_string(),
             camera_type: CameraType::Onvif,
-            host: "192.168.1.50".to_string(),
+            host: "192.0.2.50".to_string(),
             rtsp_port: 554,
             username: Some("admin".to_string()),
             password: Some("password".to_string()),
@@ -279,7 +279,7 @@ mod tests {
 
     fn make_go2rtc() -> Go2rtcConfig {
         Go2rtcConfig {
-            host: "192.168.1.180".to_string(),
+            host: "192.0.2.180".to_string(),
             port: 8554,
         }
     }
@@ -290,7 +290,7 @@ mod tests {
         let cam = OnvifCamera::new(&config, None).unwrap();
         assert_eq!(
             cam.effective_rtsp_url(StreamQuality::Main),
-            "rtsp://admin:password@192.168.1.50:554/onvif1"
+            "rtsp://admin:password@192.0.2.50:554/onvif1"
         );
     }
 
@@ -300,7 +300,7 @@ mod tests {
         let cam = OnvifCamera::new(&config, None).unwrap();
         assert_eq!(
             cam.effective_rtsp_url(StreamQuality::Sub),
-            "rtsp://admin:password@192.168.1.50:554/onvif2"
+            "rtsp://admin:password@192.0.2.50:554/onvif2"
         );
     }
 
@@ -312,11 +312,11 @@ mod tests {
         let cam = OnvifCamera::new(&config, None).unwrap();
         assert_eq!(
             cam.effective_rtsp_url(StreamQuality::Main),
-            "rtsp://admin:password@192.168.1.50:554/Streaming/Channels/101"
+            "rtsp://admin:password@192.0.2.50:554/Streaming/Channels/101"
         );
         assert_eq!(
             cam.effective_rtsp_url(StreamQuality::Sub),
-            "rtsp://admin:password@192.168.1.50:554/Streaming/Channels/102"
+            "rtsp://admin:password@192.0.2.50:554/Streaming/Channels/102"
         );
     }
 
@@ -328,7 +328,7 @@ mod tests {
         let cam = OnvifCamera::new(&config, Some(&go2rtc)).unwrap();
         assert_eq!(
             cam.effective_rtsp_url(StreamQuality::Main),
-            "rtsp://192.168.1.180:8554/garage"
+            "rtsp://192.0.2.180:8554/garage"
         );
     }
 
@@ -340,7 +340,7 @@ mod tests {
         let cam = OnvifCamera::new(&config, Some(&go2rtc)).unwrap();
         assert_eq!(
             cam.effective_rtsp_url(StreamQuality::Sub),
-            "rtsp://192.168.1.180:8554/garage_sub"
+            "rtsp://192.0.2.180:8554/garage_sub"
         );
     }
 
@@ -351,7 +351,7 @@ mod tests {
         let cam = OnvifCamera::new(&config, Some(&go2rtc)).unwrap();
         assert_eq!(
             cam.effective_rtsp_url(StreamQuality::Main),
-            "rtsp://admin:password@192.168.1.50:554/onvif1"
+            "rtsp://admin:password@192.0.2.50:554/onvif1"
         );
     }
 
@@ -361,7 +361,7 @@ mod tests {
         let cam = OnvifCamera::new(&config, None).unwrap();
         assert_eq!(
             cam.device_service_url(),
-            "http://192.168.1.50:80/onvif/device_service"
+            "http://192.0.2.50:80/onvif/device_service"
         );
     }
 
@@ -372,7 +372,7 @@ mod tests {
         let cam = OnvifCamera::new(&config, None).unwrap();
         assert_eq!(
             cam.device_service_url(),
-            "http://192.168.1.50:8080/onvif/device_service"
+            "http://192.0.2.50:8080/onvif/device_service"
         );
     }
 
@@ -380,7 +380,7 @@ mod tests {
     fn ptz_url_uses_onvif_port() {
         let config = make_onvif_config();
         let cam = OnvifCamera::new(&config, None).unwrap();
-        assert_eq!(cam.ptz_url(), "http://192.168.1.50:80/onvif/ptz_service");
+        assert_eq!(cam.ptz_url(), "http://192.0.2.50:80/onvif/ptz_service");
     }
 
     #[test]
@@ -391,7 +391,7 @@ mod tests {
         let cam = OnvifCamera::new(&config, None).unwrap();
         assert_eq!(
             cam.effective_rtsp_url(StreamQuality::Main),
-            "rtsp://:@192.168.1.50:554/onvif1"
+            "rtsp://:@192.0.2.50:554/onvif1"
         );
     }
 }
