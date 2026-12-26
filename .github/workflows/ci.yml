@@ -17,7 +17,7 @@ jobs:
           toolchain: 1.100.1  # upd: github-releases rust-lang/rust
           components: rustfmt, clippy
       - name: Install ffmpeg
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+        run: make ci-deps
 
       - name: Cache dependencies
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
