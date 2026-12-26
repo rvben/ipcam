@@ -2,6 +2,7 @@
 name = "ipcam"
 version = "0.0.12"
 edition = "2024"
+rust-version = "1.90"
 description = "A CLI for managing IP cameras (Tapo, Reolink) via RTSP and vendor APIs"
 license = "MIT"
 repository = "https://github.com/rvben/ipcam"
